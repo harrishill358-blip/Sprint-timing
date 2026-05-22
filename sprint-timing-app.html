@@ -2040,8 +2040,8 @@
 
   function loadVideoFile(file) {
     if (!file || !file.type.startsWith('video/')) return;
-    const url = URL.createObjectURL(file);
-    video.src = url;
+    if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+    video.src = URL.createObjectURL(file);
     video.load();
     showScreen(2);
   }
@@ -2359,7 +2359,7 @@
       panStartX = null;
     } else if (e.touches.length === 1 && zoomScale > 1) {
       pinchStartDist = null;
-      if (!e.target.closest('.sticker-clock')) {
+      if (!e.target.closest('.split-clock')) {
         panStartX  = e.touches[0].clientX;
         panStartY  = e.touches[0].clientY;
         panStartTx = zoomTx;
